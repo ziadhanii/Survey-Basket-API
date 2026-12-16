@@ -26,7 +26,6 @@ global using System.Security.Cryptography;
 global using SurveyBasket.Api.Contracts.Polls;
 global using SurveyBasket.Api.Abstractions;
 global using Microsoft.AspNetCore.Diagnostics;
-global using Microsoft.OpenApi.Models;
 global using SurveyBasket.Api.Errors;
 global using Serilog;
 global using SurveyBasket.Api.Contracts.Questions;

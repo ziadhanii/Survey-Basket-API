@@ -56,33 +56,6 @@ public class AuthService(
         return Result.Failure<AuthResponse>(error);
     }
 
-    //public async Task<OneOf<AuthResponse, Error>> GetTokenAsync(string email, string password, CancellationToken cancellationToken = default)
-    //{
-    //    var user = await _userManager.FindByEmailAsync(email);
-
-    //    if (user is null)
-    //        return UserErrors.InvalidCredentials;
-
-    //    var isValidPassword = await _userManager.CheckPasswordAsync(user, password);
-
-    //    if (!isValidPassword)
-    //        return UserErrors.InvalidCredentials;
-
-    //    var (token, expiresIn) = _jwtProvider.GenerateToken(user);
-    //    var refreshToken = GenerateRefreshToken();
-    //    var refreshTokenExpiration = DateTime.UtcNow.AddDays(_refreshTokenExpiryDays);
-
-    //    user.RefreshTokens.Add(new RefreshToken
-    //    {
-    //        Token = refreshToken,
-    //        ExpiresOn = refreshTokenExpiration
-    //    });
-
-    //    await _userManager.UpdateAsync(user);
-
-    //    return new AuthResponse(user.Id, user.Email, user.FirstName, user.LastName, token, expiresIn, refreshToken, refreshTokenExpiration);
-    //}
-
     public async Task<Result<AuthResponse>> GetRefreshTokenAsync(string token, string refreshToken,
         CancellationToken cancellationToken = default)
     {
@@ -167,6 +140,8 @@ public class AuthService(
 
         if (result.Succeeded)
         {
+            await userManager.AddToRoleAsync(user, DefaultRoles.Member);
+
             var code = await userManager.GenerateEmailConfirmationTokenAsync(user);
             code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
 

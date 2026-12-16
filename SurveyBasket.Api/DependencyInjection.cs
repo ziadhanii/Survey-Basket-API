@@ -1,9 +1,10 @@
-using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.OpenApi;
 using SurveyBasket.Api.Authentication.Filters;
 using SurveyBasket.Api.Health;
+using System.Threading.RateLimiting;
 
 namespace SurveyBasket.Api;
 
@@ -14,6 +15,7 @@ public static class DependencyInjection
     {
         services.AddControllers();
 
+        services.AddDistributedMemoryCache();
         services.AddHybridCache();
 
         services.AddCors(options =>
@@ -21,7 +23,7 @@ public static class DependencyInjection
                 builder
                     .AllowAnyMethod()
                     .AllowAnyHeader()
-                    .WithOrigins(configuration.GetSection("AllowedOrigins").Get<string[]>()!)
+                    .AllowAnyOrigin()
             )
         );
 
@@ -76,9 +78,20 @@ public static class DependencyInjection
     private static IServiceCollection AddSwaggerServices(this IServiceCollection services)
     {
         services.AddEndpointsApiExplorer();
-        services.AddSwaggerGen(c =>
+
+        services.AddSwaggerGen(options =>
         {
-            c.SwaggerDoc("v1", new OpenApiInfo
+            // 📄 XML Comments
+            var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+            var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+
+            if (File.Exists(xmlPath))
+            {
+                options.IncludeXmlComments(xmlPath);
+            }
+
+            // 📘 API Doc
+            options.SwaggerDoc("v1", new OpenApiInfo
             {
                 Title = "Survey Basket API",
                 Version = "v1",
@@ -88,37 +101,25 @@ public static class DependencyInjection
                     Name = "Survey Basket",
                     Url = new Uri("https://github.com/ziadhanii/Survey-Basket-API"),
                     Email = "ziadhani64@gmail.com"
-                },
-            });
-
-            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-            {
-                Description = "Enter JWT Bearer token **_only_**",
-                Name = "Authorization",
-                In = ParameterLocation.Header,
-                Type = SecuritySchemeType.Http,
-                Scheme = "bearer",
-                BearerFormat = "JWT"
-            });
-
-            c.AddSecurityRequirement(new OpenApiSecurityRequirement
-            {
-                {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference
-                        {
-                            Type = ReferenceType.SecurityScheme,
-                            Id = "Bearer"
-                        }
-                    },
-                    Array.Empty<string>()
                 }
             });
+
+            // 🔐 JWT
+            options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Enter JWT Bearer token"
+            });
+
+
+            options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            { [new OpenApiSecuritySchemeReference("bearer", document)] = [] });
         });
+
         return services;
     }
-
     private static IServiceCollection AddMapsterConfig(this IServiceCollection services)
     {
         var mappingConfig = TypeAdapterConfig.GlobalSettings;
