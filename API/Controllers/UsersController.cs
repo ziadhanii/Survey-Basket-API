@@ -29,7 +29,7 @@ public class UsersController(IUserService userService) : ControllerBase
         var result = await userService.AddAsync(request, cancellationToken);
 
         return result.IsSuccess
-            ? CreatedAtAction(nameof(Get), new { result.Value.Id }, result.Value)
+            ? CreatedAtAction(nameof(Get), new { result.Value!.Id }, result.Value)
             : result.ToProblem();
     }
 

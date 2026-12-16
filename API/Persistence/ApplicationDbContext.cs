@@ -33,7 +33,7 @@ public class ApplicationDbContext(
 
         foreach (var entityEntry in entries)
         {
-            var currentUserId = httpContextAccessor.HttpContext?.User.GetUserId();
+            var currentUserId = httpContextAccessor.HttpContext?.User.GetUserId()!;
 
             if (entityEntry.State == EntityState.Added)
             {

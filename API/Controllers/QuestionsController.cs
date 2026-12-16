@@ -37,7 +37,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
         var result = await questionService.AddAsync(pollId, request, cancellationToken);
 
         return result.IsSuccess
-            ? CreatedAtAction(nameof(Get), new { pollId, result.Value.Id }, result.Value)
+            ? CreatedAtAction(nameof(Get), new { pollId, result.Value!.Id }, result.Value)
             : result.ToProblem();
     }
 

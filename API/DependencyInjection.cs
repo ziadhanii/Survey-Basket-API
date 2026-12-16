@@ -81,7 +81,7 @@ public static class DependencyInjection
 
         services.AddSwaggerGen(options =>
         {
-            // 📄 XML Comments
+
             var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
             var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
 
@@ -90,7 +90,6 @@ public static class DependencyInjection
                 options.IncludeXmlComments(xmlPath);
             }
 
-            // 📘 API Doc
             options.SwaggerDoc("v1", new OpenApiInfo
             {
                 Title = "Survey Basket API",
@@ -104,7 +103,6 @@ public static class DependencyInjection
                 }
             });
 
-            // 🔐 JWT
             options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
             {
                 Type = SecuritySchemeType.Http,
@@ -238,15 +236,17 @@ public static class DependencyInjection
                 options.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
             });
 
-            //rateLimiterOptions.AddTokenBucketLimiter("token", options =>
-            //{
-            //    options.TokenLimit = 2;
-            //    options.QueueLimit = 1;
-            //    options.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
-            //    options.ReplenishmentPeriod = TimeSpan.FromSeconds(30);
-            //    options.TokensPerPeriod = 2;
-            //    options.AutoReplenishment = true;
-            //});
+            // Rate Limiting - Token Bucket
+          
+            // rateLimiterOptions.AddTokenBucketLimiter("token", options =>
+            // {
+            //     options.TokenLimit = 2;
+            //     options.QueueLimit = 1;
+            //     options.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            //     options.ReplenishmentPeriod = TimeSpan.FromSeconds(30);
+            //     options.TokensPerPeriod = 2;
+            //     options.AutoReplenishment = true;
+            // });
 
             //rateLimiterOptions.AddFixedWindowLimiter("fixed", options =>
             //{
