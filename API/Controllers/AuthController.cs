@@ -85,6 +85,14 @@ public class AuthController(IAuthService authService, ILogger<AuthController> lo
         return result.IsSuccess ? Ok() : result.ToProblem();
     }
 
+    [HttpPost("verify-reset-otp")]
+    public async Task<IActionResult> VerifyResetOtp([FromBody] VerifyResetPasswordOtpRequest request)
+    {
+        var result = await authService.VerifyResetPasswordOtpAsync(request);
+
+        return result.IsSuccess ? Ok() : result.ToProblem();
+    }
+
     [HttpPost("reset-password-otp")]
     public async Task<IActionResult> ResetPasswordOtp([FromBody] ResetPasswordRequest request)
     {

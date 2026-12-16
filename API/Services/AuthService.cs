@@ -280,6 +280,26 @@ public class AuthService(
         return Result.Success();
     }
 
+    public async Task<Result> VerifyResetPasswordOtpAsync(VerifyResetPasswordOtpRequest request)
+    {
+        var user = await userManager.FindByEmailAsync(request.Email);
+
+        if (user is null || !user.EmailConfirmed)
+            return Result.Failure(UserErrors.InvalidCode);
+
+        var cacheKey = $"pwd-otp-{user.Email!.ToLowerInvariant()}";
+        var storedOtp = await hybridCache.GetOrCreateAsync<string?>(
+            cacheKey,
+            _ => ValueTask.FromResult<string?>(null),
+            new HybridCacheEntryOptions { Expiration = TimeSpan.FromMinutes(10) }
+        );
+
+        if (string.IsNullOrEmpty(storedOtp) || storedOtp != request.Code)
+            return Result.Failure(UserErrors.InvalidCode);
+
+        return Result.Success();
+    }
+
     public async Task<Result> ResetPasswordWithOtpAsync(ResetPasswordRequest request)
     {
         var user = await userManager.FindByEmailAsync(request.Email);
