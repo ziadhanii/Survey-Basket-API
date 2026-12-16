@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Controllers;
+namespace API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

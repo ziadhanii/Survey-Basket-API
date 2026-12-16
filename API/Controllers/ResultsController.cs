@@ -1,6 +1,6 @@
-using SurveyBasket.Api.Authentication.Filters;
+using API.Authentication.Filters;
 
-namespace SurveyBasket.Api.Controllers;
+namespace API.Controllers;
 
 [Route("api/polls/{pollId}/[controller]")]
 [ApiController]

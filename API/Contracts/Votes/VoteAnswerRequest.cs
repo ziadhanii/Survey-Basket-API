@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Votes;
+namespace API.Contracts.Votes;
 
 public record VoteAnswerRequest(
     int QuestionId,

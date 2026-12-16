@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Services;
+namespace API.Services;
 
 public class PollService(ApplicationDbContext context, INotificationService notificationService) : IPollService
 {

@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Persistence.EntitiesConfigurations;
+namespace API.Persistence.EntitiesConfigurations;
 
 public class VoteAnswerConfiguration : IEntityTypeConfiguration<VoteAnswer>
 {

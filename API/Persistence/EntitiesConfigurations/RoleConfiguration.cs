@@ -1,4 +1,4 @@
-﻿namespace SurveyBasket.Api.Persistence.EntitiesConfigurations;
+namespace API.Persistence.EntitiesConfigurations;
 
 public class RoleConfiguration : IEntityTypeConfiguration<ApplicationRole>
 {

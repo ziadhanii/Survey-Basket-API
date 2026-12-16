@@ -2,11 +2,11 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.OpenApi;
-using SurveyBasket.Api.Authentication.Filters;
-using SurveyBasket.Api.Health;
+using API.Authentication.Filters;
+using API.Health;
 using System.Threading.RateLimiting;
 
-namespace SurveyBasket.Api;
+namespace API;
 
 public static class DependencyInjection
 {

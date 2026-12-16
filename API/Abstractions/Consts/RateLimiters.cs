@@ -1,4 +1,4 @@
-﻿namespace SurveyBasket.Api.Abstractions.Consts;
+namespace API.Abstractions.Consts;
 
 public static class RateLimiters
 {

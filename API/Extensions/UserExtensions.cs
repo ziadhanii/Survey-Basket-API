@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Extensions;
+namespace API.Extensions;
 
 public static class UserExtensions
 {

@@ -1,4 +1,4 @@
-﻿namespace SurveyBasket.Api.Settings;
+namespace API.Settings;
 
 public class MailSettings
 {

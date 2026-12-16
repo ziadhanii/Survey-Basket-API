@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Caching.Hybrid;
-using SurveyBasket.Api.Contracts.Common;
+using API.Contracts.Common;
 using System.Linq.Dynamic.Core;
 
-namespace SurveyBasket.Api.Services;
+namespace API.Services;
 
 public class QuestionService(
     ApplicationDbContext context,

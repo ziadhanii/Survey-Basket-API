@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Common;
+namespace API.Contracts.Common;
 
 public record RequestFilters
 {

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.WebUtilities;
 
-namespace SurveyBasket.Api.Services;
+namespace API.Services;
 
 public class AuthService(
     UserManager<ApplicationUser> userManager,

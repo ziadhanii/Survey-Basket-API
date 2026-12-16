@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Polls;
+namespace API.Contracts.Polls;
 
 public class PollRequestValidator : AbstractValidator<PollRequest>
 {

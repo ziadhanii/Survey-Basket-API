@@ -1,6 +1,6 @@
-using SurveyBasket.Api.Contracts.Users;
+using API.Contracts.Users;
 
-namespace SurveyBasket.Api.Mapping;
+namespace API.Mapping;
 
 public class MappingConfigurations : IRegister
 {

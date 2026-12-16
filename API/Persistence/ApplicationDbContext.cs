@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Persistence;
+namespace API.Persistence;
 
 public class ApplicationDbContext(
     DbContextOptions<ApplicationDbContext> options,

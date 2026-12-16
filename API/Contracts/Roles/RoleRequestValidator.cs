@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Roles;
+namespace API.Contracts.Roles;
 
 public class RoleRequestValidator : AbstractValidator<RoleRequest>
 {

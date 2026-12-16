@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Entities;
+namespace API.Entities;
 
 public sealed class Question : AuditableEntity
 {

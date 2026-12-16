@@ -1,6 +1,6 @@
-using SurveyBasket.Api.Contracts.Common;
+using API.Contracts.Common;
 
-namespace SurveyBasket.Api.Services;
+namespace API.Services;
 
 public interface IQuestionService
 {

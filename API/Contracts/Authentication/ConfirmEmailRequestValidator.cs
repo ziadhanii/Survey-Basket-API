@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Authentication;
+namespace API.Contracts.Authentication;
 
 public class ConfirmEmailRequestValidator : AbstractValidator<ConfirmEmailRequest>
 {

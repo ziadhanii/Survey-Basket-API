@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace SurveyBasket.Api.Persistence.Migrations
+namespace API.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class AddAuditToTable : Migration

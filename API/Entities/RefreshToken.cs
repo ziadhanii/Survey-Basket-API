@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Entities;
+namespace API.Entities;
 
 [Owned]
 public class RefreshToken

@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace SurveyBasket.Api.Persistence.Migrations
+namespace API.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class SeedIdentityTables : Migration

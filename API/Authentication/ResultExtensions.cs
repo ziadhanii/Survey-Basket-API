@@ -1,6 +1,6 @@
 
 
-namespace SurveyBasket.Api.Authentication;
+namespace API.Authentication;
 
 public static class ResultExtensions
 {

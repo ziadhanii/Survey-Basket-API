@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace SurveyBasket.Api.Controllers;
+namespace API.Controllers;
 
 [Route("api/polls/{pollId}/vote")]
 [ApiController]

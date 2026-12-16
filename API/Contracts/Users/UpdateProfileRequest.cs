@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Users;
+namespace API.Contracts.Users;
 
 public record UpdateProfileRequest(
     string FirstName,

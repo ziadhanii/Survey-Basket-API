@@ -1,6 +1,6 @@
-using SurveyBasket.Api.Contracts.Users;
+using API.Contracts.Users;
 
-namespace SurveyBasket.Api.Services;
+namespace API.Services;
 
 public interface IUserService
 {

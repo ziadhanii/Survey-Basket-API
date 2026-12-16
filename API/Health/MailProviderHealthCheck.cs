@@ -2,7 +2,7 @@ using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace SurveyBasket.Api.Health;
+namespace API.Health;
 
 public class MailProviderHealthCheck(IOptions<MailSettings> mailSettings) : IHealthCheck
 {

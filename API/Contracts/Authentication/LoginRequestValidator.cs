@@ -1,5 +1,5 @@
 
-namespace SurveyBasket.Api.Contracts.Authentication;
+namespace API.Contracts.Authentication;
 
 public class LoginRequestValidator : AbstractValidator<LoginRequest>
 {

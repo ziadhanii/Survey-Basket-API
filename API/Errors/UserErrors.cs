@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Errors;
+namespace API.Errors;
 
 public static class UserErrors
 {

@@ -1,4 +1,4 @@
-﻿namespace SurveyBasket.Api.Authentication.Filters;
+namespace API.Authentication.Filters;
 
 public class PermissionRequirement(string permission) : IAuthorizationRequirement
 {

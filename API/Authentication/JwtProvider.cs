@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Authentication;
+namespace API.Authentication;
 
 public class JwtProvider(IOptions<JwtOptions> options) : IJwtProvider
 {

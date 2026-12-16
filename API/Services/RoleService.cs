@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Services;
+namespace API.Services;
 
 public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDbContext context) : IRoleService
 {

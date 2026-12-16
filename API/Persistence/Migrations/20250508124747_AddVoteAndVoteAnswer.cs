@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace SurveyBasket.Api.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class AddVoteAndVoteAnswer : Migration

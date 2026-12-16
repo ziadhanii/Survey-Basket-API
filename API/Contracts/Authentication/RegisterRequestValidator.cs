@@ -1,6 +1,6 @@
-using SurveyBasket.Api.Abstractions.Consts;
+using API.Abstractions.Consts;
 
-namespace SurveyBasket.Api.Contracts.Authentication;
+namespace API.Contracts.Authentication;
 
 public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
 {

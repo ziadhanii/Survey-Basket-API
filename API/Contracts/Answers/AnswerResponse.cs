@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Answers;
+namespace API.Contracts.Answers;
 
 public record AnswerResponse(
     int Id,

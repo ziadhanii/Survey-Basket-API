@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Authentication;
+namespace API.Contracts.Authentication;
 
 public record LoginRequest(
     string Email,

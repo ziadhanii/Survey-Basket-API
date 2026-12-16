@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Persistence.EntitiesConfigurations;
+namespace API.Persistence.EntitiesConfigurations;
 
 public class QuestionConfiguration : IEntityTypeConfiguration<Question>
 {

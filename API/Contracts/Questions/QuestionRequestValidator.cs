@@ -1,4 +1,4 @@
-namespace SurveyBasket.Api.Contracts.Questions;
+namespace API.Contracts.Questions;
 
 public class QuestionRequestValidator : AbstractValidator<QuestionRequest>
 {
