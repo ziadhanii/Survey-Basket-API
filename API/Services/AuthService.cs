@@ -9,7 +9,8 @@ public class AuthService(
     ILogger<AuthService> logger,
     IEmailSender emailSender,
     IHttpContextAccessor httpContextAccessor,
-    ApplicationDbContext context) : IAuthService
+    ApplicationDbContext context,
+    HybridCache hybridCache) : IAuthService
 {
     private const int RefreshTokenExpiryDays = 14;
 
@@ -250,6 +251,62 @@ public class AuthService(
         var error = result.Errors.First();
 
         return Result.Failure(new Error(error.Code, error.Description, StatusCodes.Status401Unauthorized));
+    }
+
+    public async Task<Result> SendResetPasswordOtpAsync(string email)
+    {
+        if (await userManager.FindByEmailAsync(email) is not { } user)
+            return Result.Success();
+
+        if (!user.EmailConfirmed)
+            return Result.Failure(UserErrors.EmailNotConfirmed);
+
+        var otp = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
+        var cacheKey = $"pwd-otp-{user.Email!.ToLowerInvariant()}";
+
+        await hybridCache.SetAsync(
+            cacheKey,
+            otp,
+            new HybridCacheEntryOptions { Expiration = TimeSpan.FromMinutes(10) }
+        );
+
+        BackgroundJob.Enqueue(() => emailSender.SendEmailAsync(
+            user.Email!,
+            "✅ Survey Basket: Password Reset Code",
+            $"<p>Your password reset verification code is: <strong>{otp}</strong></p><p>This code expires in 10 minutes.</p>"
+        ));
+
+        return Result.Success();
+    }
+
+    public async Task<Result> ResetPasswordWithOtpAsync(ResetPasswordRequest request)
+    {
+        var user = await userManager.FindByEmailAsync(request.Email);
+
+        if (user is null || !user.EmailConfirmed)
+            return Result.Failure(UserErrors.InvalidCode);
+
+        var cacheKey = $"pwd-otp-{user.Email!.ToLowerInvariant()}";
+        var storedOtp = await hybridCache.GetOrCreateAsync<string?>(
+            cacheKey,
+            _ => ValueTask.FromResult<string?>(null),
+            new HybridCacheEntryOptions { Expiration = TimeSpan.FromMinutes(10) }
+        );
+
+        if (string.IsNullOrEmpty(storedOtp) || storedOtp != request.Code)
+            return Result.Failure(UserErrors.InvalidCode);
+
+        var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await userManager.ResetPasswordAsync(user, resetToken, request.NewPassword);
+
+        if (!result.Succeeded)
+        {
+            var error = result.Errors.First();
+            return Result.Failure(new Error(error.Code, error.Description, StatusCodes.Status401Unauthorized));
+        }
+
+        await hybridCache.RemoveAsync(cacheKey);
+        return Result.Success();
     }
 
     private static string GenerateRefreshToken()

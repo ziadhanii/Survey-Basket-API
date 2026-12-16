@@ -76,4 +76,20 @@ public class AuthController(IAuthService authService, ILogger<AuthController> lo
 
         return result.IsSuccess ? Ok() : result.ToProblem();
     }
+
+    [HttpPost("forget-password-otp")]
+    public async Task<IActionResult> ForgetPasswordOtp([FromBody] ForgetPasswordRequest request)
+    {
+        var result = await authService.SendResetPasswordOtpAsync(request.Email);
+
+        return result.IsSuccess ? Ok() : result.ToProblem();
+    }
+
+    [HttpPost("reset-password-otp")]
+    public async Task<IActionResult> ResetPasswordOtp([FromBody] ResetPasswordRequest request)
+    {
+        var result = await authService.ResetPasswordWithOtpAsync(request);
+
+        return result.IsSuccess ? Ok() : result.ToProblem();
+    }
 }

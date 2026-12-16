@@ -20,4 +20,6 @@ public interface IAuthService
 
     Task<Result> SendResetPasswordCodeAsync(string email);
     Task<Result> ResetPasswordAsync(ResetPasswordRequest request);
+    Task<Result> SendResetPasswordOtpAsync(string email);
+    Task<Result> ResetPasswordWithOtpAsync(ResetPasswordRequest request);
 }
