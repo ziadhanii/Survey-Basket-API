@@ -2,8 +2,10 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.OpenApi;
-using API.Authentication.Filters;
-using API.Health;
+using API.Errors;
+using Infrastructure.Authentication.Filters;
+using Infrastructure.Health;
+using Infrastructure.Services;
 using System.Threading.RateLimiting;
 
 namespace API;

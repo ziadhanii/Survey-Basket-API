@@ -1,6 +1,6 @@
-using API.Abstractions.Consts;
+using Domain.Abstractions.Consts;
 
-namespace API.Contracts.Users;
+namespace Application.Contracts.Users;
 
 public class ChangePasswordRequestValidator : AbstractValidator<ChangePasswordRequest>
 {

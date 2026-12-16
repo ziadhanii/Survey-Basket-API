@@ -1,4 +1,4 @@
-namespace API.Persistence.EntitiesConfigurations;
+namespace Infrastructure.Persistence.EntitiesConfigurations;
 
 public class RoleClaimConfiguration : IEntityTypeConfiguration<IdentityRoleClaim<string>>
 {

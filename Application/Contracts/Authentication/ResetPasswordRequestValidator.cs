@@ -1,6 +1,6 @@
-using API.Abstractions.Consts;
+using Domain.Abstractions.Consts;
 
-namespace API.Contracts.Authentication;
+namespace Application.Contracts.Authentication;
 
 public class ResetPasswordRequestValidator : AbstractValidator<ResetPasswordRequest>
 {

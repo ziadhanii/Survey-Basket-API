@@ -1,4 +1,4 @@
-namespace API.Contracts.Common;
+namespace Application.Contracts.Common;
 
 public record RequestFilters
 {

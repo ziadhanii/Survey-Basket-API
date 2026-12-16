@@ -1,11 +1,11 @@
-namespace API.Errors;
+namespace Domain.Errors;
 
 public static class PollErrors
 {
     public static readonly Error PollNotFound =
-        new("Poll.NotFound", "No poll was found with the given ID", StatusCodes.Status404NotFound);
+        new("Poll.NotFound", "No poll was found with the given ID", 404);
 
     public static readonly Error DuplicatedPollTitle =
         new("Poll.DuplicatedTitle", "Another poll with the same title is already exists",
-            StatusCodes.Status409Conflict);
+            409);
 }

@@ -1,5 +1,5 @@
-using API.Authentication.Filters;
-using API.Contracts.Common;
+using Infrastructure.Authentication.Filters;
+using Application.Contracts.Common;
 
 namespace API.Controllers;
 

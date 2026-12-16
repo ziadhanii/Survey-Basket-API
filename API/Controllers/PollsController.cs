@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.RateLimiting;
-using API.Authentication.Filters;
+using Infrastructure.Authentication.Filters;
 
 namespace API.Controllers;
 

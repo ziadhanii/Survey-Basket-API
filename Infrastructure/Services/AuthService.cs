@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.WebUtilities;
 
-namespace API.Services;
+namespace Infrastructure.Services;
 
 public class AuthService(
     UserManager<ApplicationUser> userManager,

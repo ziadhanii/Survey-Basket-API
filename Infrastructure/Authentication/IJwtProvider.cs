@@ -1,4 +1,4 @@
-namespace API.Authentication;
+namespace Infrastructure.Authentication;
 
 public interface IJwtProvider
 {

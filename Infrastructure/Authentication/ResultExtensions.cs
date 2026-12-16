@@ -1,6 +1,6 @@
 
 
-namespace API.Authentication;
+namespace Infrastructure.Authentication;
 
 public static class ResultExtensions
 {

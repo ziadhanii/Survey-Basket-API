@@ -1,6 +1,6 @@
-using API.Contracts.Common;
+using Application.Contracts.Common;
 
-namespace API.Services;
+namespace Application.Services;
 
 public interface IQuestionService
 {

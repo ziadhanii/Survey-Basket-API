@@ -1,4 +1,4 @@
-namespace API.Abstractions.Consts;
+namespace Domain.Abstractions.Consts;
 
 public class RegexPatterns
 {

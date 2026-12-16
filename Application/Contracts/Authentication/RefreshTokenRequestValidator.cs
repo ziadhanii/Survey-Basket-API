@@ -1,5 +1,5 @@
 
-namespace API.Contracts.Authentication;
+namespace Application.Contracts.Authentication;
 
 public class RefreshTokenRequestValidator : AbstractValidator<RefreshTokenRequest>
 {

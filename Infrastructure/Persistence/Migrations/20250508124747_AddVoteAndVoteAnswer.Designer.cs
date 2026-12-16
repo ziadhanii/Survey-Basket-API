@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using API.Persistence;
+using Infrastructure.Persistence;
 
 #nullable disable
 
-namespace API.Migrations
+namespace Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20250508124747_AddVoteAndVoteAnswer")]
@@ -158,7 +158,7 @@ namespace API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("API.Entities.Answer", b =>
+            modelBuilder.Entity("Domain.Entities.Answer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -185,7 +185,7 @@ namespace API.Migrations
                     b.ToTable("Answers");
                 });
 
-            modelBuilder.Entity("API.Entities.ApplicationUser", b =>
+            modelBuilder.Entity("Domain.Entities.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -260,7 +260,7 @@ namespace API.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("API.Entities.Poll", b =>
+            modelBuilder.Entity("Domain.Entities.Poll", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -312,7 +312,7 @@ namespace API.Migrations
                     b.ToTable("Polls");
                 });
 
-            modelBuilder.Entity("API.Entities.Question", b =>
+            modelBuilder.Entity("Domain.Entities.Question", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -356,7 +356,7 @@ namespace API.Migrations
                     b.ToTable("Questions");
                 });
 
-            modelBuilder.Entity("API.Entities.Vote", b =>
+            modelBuilder.Entity("Domain.Entities.Vote", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -384,7 +384,7 @@ namespace API.Migrations
                     b.ToTable("Votes");
                 });
 
-            modelBuilder.Entity("API.Entities.VoteAnswer", b =>
+            modelBuilder.Entity("Domain.Entities.VoteAnswer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -424,7 +424,7 @@ namespace API.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("API.Entities.ApplicationUser", null)
+                    b.HasOne("Domain.Entities.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -433,7 +433,7 @@ namespace API.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("API.Entities.ApplicationUser", null)
+                    b.HasOne("Domain.Entities.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -448,7 +448,7 @@ namespace API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.ApplicationUser", null)
+                    b.HasOne("Domain.Entities.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -457,16 +457,16 @@ namespace API.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("API.Entities.ApplicationUser", null)
+                    b.HasOne("Domain.Entities.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("API.Entities.Answer", b =>
+            modelBuilder.Entity("Domain.Entities.Answer", b =>
                 {
-                    b.HasOne("API.Entities.Question", "Question")
+                    b.HasOne("Domain.Entities.Question", "Question")
                         .WithMany("Answers")
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -475,9 +475,9 @@ namespace API.Migrations
                     b.Navigation("Question");
                 });
 
-            modelBuilder.Entity("API.Entities.ApplicationUser", b =>
+            modelBuilder.Entity("Domain.Entities.ApplicationUser", b =>
                 {
-                    b.OwnsMany("API.Entities.RefreshToken", "RefreshTokens", b1 =>
+                    b.OwnsMany("Domain.Entities.RefreshToken", "RefreshTokens", b1 =>
                         {
                             b1.Property<string>("UserId")
                                 .HasColumnType("nvarchar(450)");
@@ -512,15 +512,15 @@ namespace API.Migrations
                     b.Navigation("RefreshTokens");
                 });
 
-            modelBuilder.Entity("API.Entities.Poll", b =>
+            modelBuilder.Entity("Domain.Entities.Poll", b =>
                 {
-                    b.HasOne("API.Entities.ApplicationUser", "CreatedBy")
+                    b.HasOne("Domain.Entities.ApplicationUser", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.ApplicationUser", "UpdatedBy")
+                    b.HasOne("Domain.Entities.ApplicationUser", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
 
@@ -529,21 +529,21 @@ namespace API.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("API.Entities.Question", b =>
+            modelBuilder.Entity("Domain.Entities.Question", b =>
                 {
-                    b.HasOne("API.Entities.ApplicationUser", "CreatedBy")
+                    b.HasOne("Domain.Entities.ApplicationUser", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.Poll", "Poll")
+                    b.HasOne("Domain.Entities.Poll", "Poll")
                         .WithMany("Questions")
                         .HasForeignKey("PollId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.ApplicationUser", "UpdatedBy")
+                    b.HasOne("Domain.Entities.ApplicationUser", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
 
@@ -554,15 +554,15 @@ namespace API.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("API.Entities.Vote", b =>
+            modelBuilder.Entity("Domain.Entities.Vote", b =>
                 {
-                    b.HasOne("API.Entities.Poll", "Poll")
+                    b.HasOne("Domain.Entities.Poll", "Poll")
                         .WithMany("Votes")
                         .HasForeignKey("PollId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.ApplicationUser", "User")
+                    b.HasOne("Domain.Entities.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -573,21 +573,21 @@ namespace API.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("API.Entities.VoteAnswer", b =>
+            modelBuilder.Entity("Domain.Entities.VoteAnswer", b =>
                 {
-                    b.HasOne("API.Entities.Answer", "Answer")
+                    b.HasOne("Domain.Entities.Answer", "Answer")
                         .WithMany()
                         .HasForeignKey("AnswerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.Question", "Question")
+                    b.HasOne("Domain.Entities.Question", "Question")
                         .WithMany()
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("API.Entities.Vote", "Vote")
+                    b.HasOne("Domain.Entities.Vote", "Vote")
                         .WithMany("VoteAnswers")
                         .HasForeignKey("VoteId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -600,19 +600,19 @@ namespace API.Migrations
                     b.Navigation("Vote");
                 });
 
-            modelBuilder.Entity("API.Entities.Poll", b =>
+            modelBuilder.Entity("Domain.Entities.Poll", b =>
                 {
                     b.Navigation("Questions");
 
                     b.Navigation("Votes");
                 });
 
-            modelBuilder.Entity("API.Entities.Question", b =>
+            modelBuilder.Entity("Domain.Entities.Question", b =>
                 {
                     b.Navigation("Answers");
                 });
 
-            modelBuilder.Entity("API.Entities.Vote", b =>
+            modelBuilder.Entity("Domain.Entities.Vote", b =>
                 {
                     b.Navigation("VoteAnswers");
                 });

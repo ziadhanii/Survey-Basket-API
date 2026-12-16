@@ -1,4 +1,4 @@
-namespace API.Services;
+namespace Infrastructure.Services;
 
 public class PollService(ApplicationDbContext context, INotificationService notificationService) : IPollService
 {

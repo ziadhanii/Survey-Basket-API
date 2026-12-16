@@ -1,4 +1,4 @@
-namespace API.Services;
+namespace Infrastructure.Services;
 
 public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDbContext context) : IRoleService
 {

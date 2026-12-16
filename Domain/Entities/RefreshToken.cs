@@ -1,6 +1,5 @@
-namespace API.Entities;
+namespace Domain.Entities;
 
-[Owned]
 public class RefreshToken
 {
     public string Token { get; set; }

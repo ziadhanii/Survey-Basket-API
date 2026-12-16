@@ -1,4 +1,4 @@
-using API.Contracts.Users;
+using Application.Contracts.Users;
 
 namespace API.Controllers;
 

@@ -1,4 +1,4 @@
-namespace API.Entities;
+namespace Domain.Entities;
 
 public sealed class Question : AuditableEntity
 {

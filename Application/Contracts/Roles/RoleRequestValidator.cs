@@ -1,4 +1,4 @@
-namespace API.Contracts.Roles;
+namespace Application.Contracts.Roles;
 
 public class RoleRequestValidator : AbstractValidator<RoleRequest>
 {

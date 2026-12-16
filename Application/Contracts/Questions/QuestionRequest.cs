@@ -1,4 +1,4 @@
-namespace API.Contracts.Questions;
+namespace Application.Contracts.Questions;
 
 public record QuestionRequest(
     string Content,

@@ -1,4 +1,4 @@
-namespace API.Contracts.Polls;
+namespace Application.Contracts.Polls;
 
 public class PollRequestValidator : AbstractValidator<PollRequest>
 {

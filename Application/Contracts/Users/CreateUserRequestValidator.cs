@@ -1,4 +1,4 @@
-namespace API.Contracts.Users;
+namespace Application.Contracts.Users;
 
 public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
 {

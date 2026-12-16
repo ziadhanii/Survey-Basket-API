@@ -1,4 +1,4 @@
-namespace API.Extensions;
+namespace Infrastructure.Extensions;
 
 public static class UserExtensions
 {

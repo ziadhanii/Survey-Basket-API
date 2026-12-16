@@ -1,4 +1,4 @@
-namespace API.Entities;
+namespace Domain.Entities;
 
 public class ApplicationRole : IdentityRole
 {

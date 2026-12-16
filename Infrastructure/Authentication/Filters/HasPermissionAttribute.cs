@@ -1,3 +1,3 @@
-namespace API.Authentication.Filters;
+namespace Infrastructure.Authentication.Filters;
 
 public class HasPermissionAttribute(string permission) : AuthorizeAttribute(permission) { }

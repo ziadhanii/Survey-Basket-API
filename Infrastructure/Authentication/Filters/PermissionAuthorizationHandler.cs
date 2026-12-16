@@ -1,4 +1,4 @@
-namespace API.Authentication.Filters;
+namespace Infrastructure.Authentication.Filters;
 
 public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionRequirement>
 {

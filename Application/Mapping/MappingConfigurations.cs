@@ -1,6 +1,6 @@
-using API.Contracts.Users;
+using Application.Contracts.Users;
 
-namespace API.Mapping;
+namespace Application.Mapping;
 
 public class MappingConfigurations : IRegister
 {

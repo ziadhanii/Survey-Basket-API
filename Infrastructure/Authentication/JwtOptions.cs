@@ -1,5 +1,5 @@
 
-namespace API.Authentication;
+namespace Infrastructure.Authentication;
 
 public class JwtOptions
 {

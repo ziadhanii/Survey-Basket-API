@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Caching.Hybrid;
-using API.Contracts.Common;
+using Application.Contracts.Common;
 using System.Linq.Dynamic.Core;
 
-namespace API.Services;
+namespace Infrastructure.Services;
 
 public class QuestionService(
     ApplicationDbContext context,
@@ -56,7 +56,7 @@ public class QuestionService(
             .AsNoTracking();
 
         var questions =
-            await PaginatedList<QuestionResponse>.CreateAsync(source, filters.PageNumber, filters.PageSize,
+            await source.ToPaginatedListAsync(filters.PageNumber, filters.PageSize,
                 cancellationToken);
 
         return Result.Success(questions);

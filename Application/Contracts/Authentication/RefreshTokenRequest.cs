@@ -1,4 +1,4 @@
-namespace API.Contracts.Authentication;
+namespace Application.Contracts.Authentication;
 
 public record RefreshTokenRequest(
     string Token,

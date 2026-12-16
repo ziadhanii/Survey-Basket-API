@@ -1,4 +1,4 @@
-namespace API.Contracts.Votes;
+namespace Application.Contracts.Votes;
 
 public record VoteAnswerRequest(
     int QuestionId,

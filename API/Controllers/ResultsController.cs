@@ -1,5 +1,3 @@
-using API.Authentication.Filters;
-
 namespace API.Controllers;
 
 [Route("api/polls/{pollId}/[controller]")]

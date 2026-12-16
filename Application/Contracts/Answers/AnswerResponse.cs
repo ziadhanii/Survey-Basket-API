@@ -1,4 +1,4 @@
-namespace API.Contracts.Answers;
+namespace Application.Contracts.Answers;
 
 public record AnswerResponse(
     int Id,

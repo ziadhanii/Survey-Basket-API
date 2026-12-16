@@ -1,4 +1,4 @@
-namespace API.Contracts.Questions;
+namespace Application.Contracts.Questions;
 
 public class QuestionRequestValidator : AbstractValidator<QuestionRequest>
 {

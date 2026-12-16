@@ -1,6 +1,6 @@
-using API.Contracts.Users;
+using Application.Contracts.Users;
 
-namespace API.Services;
+namespace Application.Services;
 
 public interface IAuthService
 {

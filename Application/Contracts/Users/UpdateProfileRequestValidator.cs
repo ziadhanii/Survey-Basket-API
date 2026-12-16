@@ -1,4 +1,4 @@
-namespace API.Contracts.Users;
+namespace Application.Contracts.Users;
 
 public class UpdateProfileRequestValidator : AbstractValidator<UpdateProfileRequest>
 {

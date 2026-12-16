@@ -1,4 +1,4 @@
-namespace API.Abstractions;
+namespace Domain.Abstractions;
 
 public class Result
 {

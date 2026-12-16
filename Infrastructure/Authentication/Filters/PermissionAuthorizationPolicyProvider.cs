@@ -1,4 +1,4 @@
-namespace API.Authentication.Filters;
+namespace Infrastructure.Authentication.Filters;
 
 public class PermissionAuthorizationPolicyProvider(IOptions<AuthorizationOptions> options)
     : DefaultAuthorizationPolicyProvider(options)

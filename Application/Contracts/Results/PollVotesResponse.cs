@@ -1,4 +1,4 @@
-namespace API.Contracts.Results;
+namespace Application.Contracts.Results;
 
 public record PollVotesResponse(
     string Title,
