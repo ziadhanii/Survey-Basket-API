@@ -10,7 +10,7 @@ public class AuthController(IAuthService authService, ILogger<AuthController> lo
     [HttpPost("")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken cancellationToken)
     {
-        logger.LogInformation("Logging with email: {email} and password: {password}", request.Email, request.Password);
+        logger.LogInformation("Logging in user with email: {Email}", request.Email);
 
         var authResult = await authService.GetTokenAsync(request.Email, request.Password, cancellationToken);
 
