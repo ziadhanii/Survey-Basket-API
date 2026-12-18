@@ -28,10 +28,14 @@ public static class DependencyInjection
         );
 
 
+        RequireOutsideTheRepository(configuration, "Jwt:Key");
+        RequireOutsideTheRepository(configuration, "MailSettings:Password");
+
         services.AddAuthConfig(configuration);
 
         var connectionString = configuration.GetConnectionString("DefaultConnection") ??
-                               throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+                               throw new InvalidOperationException(MissingSetting(
+                                   "ConnectionStrings:DefaultConnection"));
 
         services.AddDbContext<ApplicationDbContext>(options =>
         {
@@ -194,7 +198,8 @@ public static class DependencyInjection
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
             .UseSimpleAssemblyNameTypeSerializer()
             .UseRecommendedSerializerSettings()
-            .UseSqlServerStorage(configuration.GetConnectionString("HangfireConnection")));
+            .UseSqlServerStorage(configuration.GetConnectionString("HangfireConnection")
+                                 ?? configuration.GetConnectionString("DefaultConnection")));
 
         services.AddHangfireServer();
 
@@ -268,4 +273,17 @@ public static class DependencyInjection
 
         return services;
     }
+
+    private static void RequireOutsideTheRepository(IConfiguration configuration, string key)
+    {
+        if (!string.IsNullOrWhiteSpace(configuration[key]))
+            return;
+
+        throw new InvalidOperationException(MissingSetting(key));
+    }
+
+    private static string MissingSetting(string key)
+        => $"{key} is not configured. It is deliberately empty in appsettings.json. " +
+           "Set it with 'dotnet user-secrets set \"" + key + "\" \"<value>\"' in Development, " +
+           "or with the environment variable '" + key.Replace(":", "__") + "' everywhere else.";
 }

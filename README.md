@@ -141,45 +141,43 @@ SurveyBasket.Api/
 
 ## 🔧 Configuration
 
-### Key Configuration Sections
+### Secrets are not in this repository
 
-#### JWT Settings
+`API/appsettings.json` carries the non-secret shape of every setting and nothing else. These keys are deliberately empty, and the application refuses to start until each one is supplied from outside the repository:
+
+| Key | Development | Production |
+| --- | --- | --- |
+| `ConnectionStrings:DefaultConnection` | `dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<connection string>" --project API` | `ConnectionStrings__DefaultConnection` environment variable |
+| `Jwt:Key` | `dotnet user-secrets set "Jwt:Key" "<key>" --project API` | `Jwt__Key` environment variable |
+| `MailSettings:Password` | `dotnet user-secrets set "MailSettings:Password" "<app password>" --project API` | `MailSettings__Password` environment variable |
+
+If one is missing the process stops at startup with a message naming the key and both ways to set it, rather than failing later on a null reference or, worse, running with an empty signing key.
+
+`ConnectionStrings:HangfireConnection` is optional. When it is absent, Hangfire uses `DefaultConnection`.
+
+### The settings that stay in the file
 
 ```json
 {
-  "JwtOptions": {
-    "Key": "your-secret-key",
-    "Issuer": "SurveyBasket",
-    "Audience": "SurveyBasket-Users",
-    "ExpiryMinutes": 60
-  }
-}
-```
-
-#### Email Settings
-
-```json
-{
+  "Jwt": {
+    "Issuer": "SurveyBasketApp",
+    "Audience": "SurveyBasketApp users",
+    "ExpiryMinutes": "30"
+  },
   "MailSettings": {
-    "Host": "smtp.gmail.com",
-    "Port": 587,
     "Mail": "your-email@domain.com",
-    "Password": "your-app-password",
-    "DisplayName": "Survey Basket"
-  }
-}
-```
-
-#### Hangfire Settings
-
-```json
-{
+    "DisplayName": "Survey Basket",
+    "Host": "smtp.gmail.com",
+    "Port": "587"
+  },
   "HangfireSettings": {
-    "Username": "admin",
-    "Password": "your-hangfire-password"
+    "Username": "",
+    "Password": ""
   }
 }
 ```
+
+`MailSettings:Password` is a Gmail app password, not the account password, and it needs 2-Step Verification enabled on the account before Google will issue one. `HangfireSettings` protects the `/jobs` dashboard and is empty in the file for the same reason as the others: set it through user secrets or environment variables in any environment where the dashboard is reachable.
 
 ## 🔐 API Endpoints
 
