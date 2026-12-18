@@ -1,4 +1,4 @@
-namespace API.Persistence;
+﻿namespace API.Persistence;
 
 public class ApplicationDbContext(
     DbContextOptions<ApplicationDbContext> options,
@@ -14,6 +14,8 @@ public class ApplicationDbContext(
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasDefaultSchema("surveybasket");
+
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
         var cascadeFKs = modelBuilder.Model
