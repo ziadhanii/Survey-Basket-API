@@ -33,6 +33,10 @@ public static class UserErrors
     public static readonly Error UserNotFound =
         new("User.UserNotFound", "User is not found", StatusCodes.Status404NotFound);
 
+    public static readonly Error EmailNotSent =
+        new("User.EmailNotSent", "The confirmation e-mail could not be sent, try again later",
+            StatusCodes.Status503ServiceUnavailable);
+
     public static readonly Error InvalidRoles =
         new("Role.InvalidRoles", "Invalid roles", StatusCodes.Status400BadRequest);
 }
