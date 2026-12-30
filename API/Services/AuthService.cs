@@ -149,7 +149,14 @@ public class AuthService(
 
             logger.LogInformation("Confirmation code: {code}", code);
 
-            await SendConfirmationEmail(user, code);
+            try
+            {
+                await SendConfirmationEmail(user, code);
+            }
+            catch (Exception exception)
+            {
+                logger.LogWarning(exception, "Confirmation e-mail could not be sent to {Email}", user.Email);
+            }
 
             return Result.Success();
         }
@@ -204,7 +211,16 @@ public class AuthService(
 
         logger.LogInformation("Confirmation code: {code}", code);
 
-        await SendConfirmationEmail(user, code);
+        try
+        {
+            await SendConfirmationEmail(user, code);
+        }
+        catch (Exception exception)
+        {
+            logger.LogWarning(exception, "Confirmation e-mail could not be sent to {Email}", user.Email);
+
+            return Result.Failure(UserErrors.EmailNotSent);
+        }
 
         return Result.Success();
     }
