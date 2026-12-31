@@ -25,9 +25,9 @@ public class NotificationService(
                 .ToListAsync();
         }
 
-        //TODO: Select members only
+        var members = await userManager.GetUsersInRoleAsync(DefaultRoles.Member);
 
-        var users = await userManager.Users.ToListAsync();
+        var users = members.Where(x => x.EmailConfirmed && !x.IsDisabled).ToList();
 
         var configuredUrl = configuration["ClientAppUrl"];
 
