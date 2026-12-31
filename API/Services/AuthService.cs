@@ -359,7 +359,7 @@ public class AuthService(
             templateModel: new Dictionary<string, string>
             {
                 { "{{name}}", user.FirstName },
-                { "{{action_url}}", $"{origin}/auth/emailConfirmation?userId={user.Id}&code={code}" }
+                { "{{action_url}}", $"{origin}/confirm-email?userId={user.Id}&code={code}" }
             }
         );
 
