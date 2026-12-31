@@ -11,7 +11,8 @@ public class AuthService(
     IEmailSender emailSender,
     IHttpContextAccessor httpContextAccessor,
     ApplicationDbContext context,
-    HybridCache hybridCache) : IAuthService
+    HybridCache hybridCache,
+    IConfiguration configuration) : IAuthService
 {
     private const int RefreshTokenExpiryDays = 14;
 
@@ -351,15 +352,24 @@ public class AuthService(
         return Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
     }
 
+    private string GetClientUrl()
+    {
+        var configuredUrl = configuration["ClientAppUrl"];
+
+        return string.IsNullOrWhiteSpace(configuredUrl)
+            ? httpContextAccessor.HttpContext?.Request.Headers.Origin.ToString() ?? string.Empty
+            : configuredUrl;
+    }
+
     private async Task SendConfirmationEmail(ApplicationUser user, string code)
     {
-        var origin = httpContextAccessor.HttpContext?.Request.Headers.Origin;
+        var clientUrl = GetClientUrl();
 
         var emailBody = EmailBodyBuilder.GenerateEmailBody("EmailConfirmation",
             templateModel: new Dictionary<string, string>
             {
                 { "{{name}}", user.FirstName },
-                { "{{action_url}}", $"{origin}/confirm-email?userId={user.Id}&code={code}" }
+                { "{{action_url}}", $"{clientUrl}/confirm-email?userId={user.Id}&code={code}" }
             }
         );
 
@@ -371,13 +381,13 @@ public class AuthService(
 
     private async Task SendResetPasswordEmail(ApplicationUser user, string code)
     {
-        var origin = httpContextAccessor.HttpContext?.Request.Headers.Origin;
+        var clientUrl = GetClientUrl();
 
         var emailBody = EmailBodyBuilder.GenerateEmailBody("ForgetPassword",
             templateModel: new Dictionary<string, string>
             {
                 { "{{name}}", user.FirstName },
-                { "{{action_url}}", $"{origin}/auth/forgetPassword?email={user.Email}&code={code}" }
+                { "{{action_url}}", $"{clientUrl}/forgot-password?email={user.Email}&code={code}" }
             }
         );
 
