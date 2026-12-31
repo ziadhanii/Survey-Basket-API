@@ -4,7 +4,8 @@ public class NotificationService(
     ApplicationDbContext context,
     UserManager<ApplicationUser> userManager,
     IHttpContextAccessor httpContextAccessor,
-    IEmailSender emailSender) : INotificationService
+    IEmailSender emailSender,
+    IConfiguration configuration) : INotificationService
 {
     public async Task SendNewPollsNotification(int? pollId = null)
     {
@@ -28,7 +29,11 @@ public class NotificationService(
 
         var users = await userManager.Users.ToListAsync();
 
-        var origin = httpContextAccessor.HttpContext?.Request.Headers.Origin;
+        var configuredUrl = configuration["ClientAppUrl"];
+
+        var clientUrl = string.IsNullOrWhiteSpace(configuredUrl)
+            ? httpContextAccessor.HttpContext?.Request.Headers.Origin.ToString() ?? string.Empty
+            : configuredUrl;
 
         foreach (var poll in polls)
         {
@@ -39,7 +44,7 @@ public class NotificationService(
                     { "{{name}}", user.FirstName },
                     { "{{pollTill}}", poll.Title },
                     { "{{endDate}}", poll.EndsAt.ToString() },
-                    { "{{url}}", $"{origin}/polls/start/{poll.Id}" }
+                    { "{{url}}", $"{clientUrl}/available-polls/{poll.Id}/vote" }
                 };
 
                 var body = EmailBodyBuilder.GenerateEmailBody("PollNotification", placeholders);
