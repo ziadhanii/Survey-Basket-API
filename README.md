@@ -331,3 +331,9 @@ If this project helped you, please consider giving it a star on GitHub!
 [⭐ Star this repository](https://github.com/ziadhanii/Survey-Basket-API)
 
 ---
+
+## Screenshots
+
+| API endpoints |
+|:--:|
+| <img src="docs/screenshots/api-endpoints.png" alt="Account, Auth, Polls and Questions: each group lists its endpoints with their HTTP verbs." width="420"> |
