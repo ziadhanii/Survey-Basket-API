@@ -1,5 +1,7 @@
 # SurveyBasket 📊
 
+**Live API:** https://survey-basket-hub.runasp.net/ - Swagger UI, and the OpenAPI document at /swagger/v1/swagger.json
+
 A modern, feature-rich survey management system built with **ASP.NET Core 11.0 (.NET 11)** that enables organizations to create, manage, and analyze surveys with advanced authentication, role-based permissions, high-performance caching, rate limiting, and real-time notifications.
 
 ## ✨ Key Engineering Highlights
